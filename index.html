@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أفضل المطاعم في جدة</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="دليلك الشامل لأفضل المطاعم في مدينة جدة - اكتشف أطيب المأكولات العربية والعالمية في عروس البحر الأحمر">
+    <meta name="keywords" content="مطاعم جدة، أفضل مطاعم، مأكولات، السعودية، البيك، مأكولات بحرية، مطاعم عربية">
+    <meta name="author" content="دليل مطاعم جدة">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="أفضل المطاعم في جدة">
+    <meta property="og:description" content="دليل شامل لأفضل المطاعم في جدة مع التقييمات والأسعار">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="أفضل المطاعم في جدة">
+    <meta name="twitter:description" content="اكتشف أطيب المأكولات في جدة">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .restaurants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .restaurant-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .card-image {
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .restaurant-card:hover .card-image::after {
+            opacity: 1;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .restaurant-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .restaurant-cuisine {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-location {
+            color: #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .price-range {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .restaurant-description {
+            color: #666;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .visit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .visit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-info, .hours-info {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .map-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .map-btn:hover {
+            background: #218838;
+            transform: scale(1.1);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .restaurants-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>أفضل المطاعم في جدة</h1>
+            <p>اكتشف أطيب المأكولات وأروع التجارب الغذائية في عروس البحر الأحمر</p>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="ابحث عن مطعمك المفضل..." id="searchInput">
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="عربي">عربي</button>
+            <button class="filter-btn" data-filter="عالمي">عالمي</button>
+            <button class="filter-btn" data-filter="مأكولات بحرية">مأكولات بحرية</button>
+            <button class="filter-btn" data-filter="حلويات">حلويات</button>
+            <button class="filter-btn" data-filter="إيطالي">إيطالي</button>
+        </div>
+
+        <div class="restaurants-grid" id="restaurantsGrid">
+            <!-- Restaurant cards will be inserted here by JavaScript -->
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 أفضل المطاعم في جدة - جميع الحقوق محفوظة</p>
+            <p>تم التطوير بحب لعشاق الطعام في جدة</p>
+        </footer>
+    </div>
+
+    <script>
+        const restaurants = [
+            {
+                name: "مطعم البيك",
+                cuisine: "عربي",
+                location: "حي الصفا، جدة",
+                rating: 4.8,
+                priceRange: "$",
+                description: "من أشهر المطاعم في السعودية، يقدم أطيب البرغر والفراخ المقرمشة بنكهة عربية أصيلة.",
+                image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=200&fit=crop&crop=center",
+                phone: "+966 12 123 4567",
+                hours: "السبت - الخميس: 11:00 ص - 2:00 ص",
+                mapLink: "https://goo.gl/maps/xyz123"
+            },
+            {
+                name: "مطعم نادي الصيد البحري",
+                cuisine: "مأكولات بحرية",
+                location: "كورنيش جدة الشمالي",
+                rating: 4.7,
+                priceRange: "$$",
+                description: "تجربة فريدة لتناول أفضل المأكولات البحرية الطازجة مع إطلالة ساحرة على البحر الأحمر.",
+                image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=200&fit=crop&crop=center",
+                phone: "+966 12 234 5678",
+                hours: "يومياً: 12:00 ظ - 1:00 ص",
+                mapLink: "https://goo.gl/maps/abc456"
+            },
+            {
+                name: "مطعم الكبسة الملكية",
+                cuisine: "عربي",
+                location: "حي النسيم، جدة",
+                rating: 4.6,
+                priceRange: "$$",
+                description: "يقدم أشهى أطباق الكبسة والمندي بطعم أصيل وجو عربي تراثي رائع.",
+                image: "kabsa.jpg"
+            },
+            {
+                name: "لا فيندا الإيطالي",
+                cuisine: "إيطالي",
+                location: "طريق الأمير محمد بن عبدالعزيز",
+                rating: 4.5,
+                priceRange: "$$$",
+                description: "مطعم إيطالي راقي يقدم أفضل أطباق الباستا والبيتزا الأصيلة في أجواء أوروبية ساحرة.",
+                image: "italian.jpg"
+            },
+            {
+                name: "مقهى ومطعم الشرفة",
+                cuisine: "عالمي",
+                location: "حي الروضة، جدة",
+                rating: 4.4,
+                priceRange: "$$",
+                description: "يجمع بين أطباق الشرق والغرب في قائمة طعام متنوعة مع إطلالة رائعة على المدينة.",
+                image: "balcony.jpg"
+            },
+            {
+                name: "حلويات الحرمين",
+                cuisine: "حلويات",
+                location: "شارع التحلية، جدة",
+                rating: 4.9,
+                priceRange: "$",
+                description: "أشهر محل حلويات في جدة، يقدم أطيب الحلويات الشرقية والغربية بجودة عالية.",
+                image: "sweets.jpg"
+            },
+            {
+                name: "مطعم الأنفوشي",
+                cuisine: "مأكولات بحرية",
+                location: "حي المرجان، جدة",
+                rating: 4.3,
+                priceRange: "$$",
+                description: "مطعم مأكولات بحرية شهير يقدم أطباق السمك والجمبري الطازج بطعم لا يُنسى.",
+                image: "anfushi.jpg"
+            },
+            {
+                name: "مطعم الفيصلية للمأكولات التركية",
+                cuisine: "عالمي",
+                location: "شارع الأمير سلطان، جدة",
+                rating: 4.4,
+                priceRange: "$$",
+                description: "تجربة تركية أصيلة مع أطباق الكباب والشاورما التركي في أجواء شرقية دافئة.",
+                image: "turkish.jpg"
+            }
+        ];
+
+        function createRestaurantCard(restaurant) {
+            const stars = '★'.repeat(Math.floor(restaurant.rating)) + '☆'.repeat(5 - Math.floor(restaurant.rating));
+            
+            return `
+                <div class="restaurant-card" data-cuisine="${restaurant.cuisine}">
+                    <div class="card-image" style="background-image: url('${restaurant.image}')"></div>
+                    <div class="card-content">
+                        <h3 class="restaurant-name">${restaurant.name}</h3>
+                        <p class="restaurant-cuisine">${restaurant.cuisine}</p>
+                        <div class="restaurant-location">
+                            📍 ${restaurant.location}
+                        </div>
+                        <div class="rating">
+                            <span class="stars">${stars}</span>
+                            <span>${restaurant.rating}</span>
+                        </div>
+                        <p class="restaurant-description">${restaurant.description}</p>
+                        ${restaurant.phone ? `<div class="contact-info">📞 ${restaurant.phone}</div>` : ''}
+                        ${restaurant.hours ? `<div class="hours-info">🕐 ${restaurant.hours}</div>` : ''}
+                        <div class="card-footer">
+                            <span class="price-range">${restaurant.priceRange}</span>
+                            <div class="action-buttons">
+                                ${restaurant.mapLink ? `<button class="map-btn" onclick="window.open('${restaurant.mapLink}', '_blank')">📍</button>` : ''}
+                                <button class="visit-btn" onclick="visitRestaurant('${restaurant.name}')">زيارة المطعم</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayRestaurants(restaurantsToShow = restaurants) {
+            const grid = document.getElementById('restaurantsGrid');
+            grid.innerHTML = restaurantsToShow.map(createRestaurantCard).join('');
+            
+            // Add animation
+            const cards = grid.querySelectorAll('.restaurant-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        function filterRestaurants(cuisine) {
+            if (cuisine === 'all') {
+                displayRestaurants(restaurants);
+            } else {
+                const filtered = restaurants.filter(restaurant => restaurant.cuisine === cuisine);
+                displayRestaurants(filtered);
+            }
+        }
+
+        function searchRestaurants(query) {
+            const filtered = restaurants.filter(restaurant => 
+                restaurant.name.includes(query) || 
+                restaurant.cuisine.includes(query) ||
+                restaurant.description.includes(query) ||
+                restaurant.location.includes(query)
+            );
+            displayRestaurants(filtered);
+        }
+
+        function visitRestaurant(name) {
+            alert(`مرحباً! ستتم إعادة توجيهك إلى صفحة ${name} قريباً. شكراً لاختيارك أفضل المطاعم في جدة!`);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            displayRestaurants();
+            
+            // Filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    filterRestaurants(e.target.dataset.filter);
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                searchRestaurants(e.target.value);
+            });
+        });
+    </script>
+</body>
+</html>
